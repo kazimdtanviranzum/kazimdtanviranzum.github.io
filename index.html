@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kazi Md Tanvir Anzum – Academic Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#0d7377;--indigo-dark:#085e62;--indigo-light:#e0f4f4;--text:#1a2e35;--muted:#4a6570;--border:#c8e2e3;--bg:#fff;--nav-h:56px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;color:var(--text);background:var(--bg);}
+nav{position:sticky;top:0;z-index:100;background:var(--indigo);color:#fff;height:var(--nav-h);display:flex;align-items:center;}
+.nav-inner{max-width:860px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;width:100%;}
+.nav-name{font-weight:600;font-size:15px;margin-right:16px;white-space:nowrap;}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;}
+.nav-links a{color:rgba(255,255,255,.88);text-decoration:none;font-size:13.5px;font-weight:400;padding:5px 10px;border-radius:3px;transition:background .15s;}
+.nav-links a:hover{background:rgba(255,255,255,.15);color:#fff;}
+main{max-width:860px;margin:0 auto;padding:0 24px 80px;}
+section{padding-top:64px;}
+section+section{border-top:1px solid var(--border);margin-top:8px;}
+.section-title{font-family:'Lora',serif;font-size:22px;font-weight:600;color:var(--indigo-dark);margin-bottom:28px;padding-bottom:8px;border-bottom:2px solid var(--indigo-light);}
+.profile{display:flex;gap:36px;align-items:flex-start;padding-top:48px;}
+.profile-photo{width:150px;height:150px;border-radius:50%;flex-shrink:0;background:var(--indigo-light);border:3px solid var(--indigo);display:flex;align-items:center;justify-content:center;font-size:48px;color:var(--indigo);font-weight:600;font-family:'Lora',serif;overflow:hidden;}
+.profile-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.profile-info h1{font-family:'Lora',serif;font-size:26px;font-weight:600;color:var(--text);line-height:1.3;}
+.profile-info .title{font-size:14px;color:var(--muted);margin-top:4px;margin-bottom:14px;line-height:1.5;}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+.contact-links a{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--indigo);text-decoration:none;font-weight:500;border:1px solid var(--indigo);border-radius:4px;padding:4px 10px;transition:background .15s,color .15s;}
+.contact-links a:hover{background:var(--indigo);color:#fff;}
+.bio{margin-top:36px;font-size:15px;line-height:1.8;}
+.bio p{margin-bottom:14px;}
+.bio strong{color:var(--indigo-dark);}
+.bio a{color:var(--indigo);text-decoration:none;}
+.bio a:hover{text-decoration:underline;}
+.edu-list{margin-top:20px;}
+.edu-item{display:flex;gap:16px;margin-bottom:18px;}
+.edu-icon{font-size:18px;margin-top:2px;flex-shrink:0;}
+.edu-info h4{font-size:15px;font-weight:600;color:var(--text);line-height:1.4;}
+.edu-info .inst{font-size:13.5px;color:var(--muted);}
+.edu-info .year{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.edu-info .cgpa{font-size:13px;font-weight:500;color:var(--indigo);}
+.interests-list{list-style:none;margin-top:12px;}
+.interests-list li{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;font-size:14.5px;}
+.interests-list li::before{content:"▸";color:var(--indigo);flex-shrink:0;margin-top:2px;}
+/* Photo gallery */
+.photo-gallery{margin-top:36px;}
+.photo-gallery-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:16px;}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}
+.gallery-item{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:1;background:var(--indigo-light);border:2px solid var(--border);cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.gallery-item:hover{transform:scale(1.03);box-shadow:0 4px 16px rgba(13,115,119,.2);}
+.gallery-item img{width:100%;height:100%;object-fit:cover;}
+.gallery-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px;padding:12px;text-align:center;}
+.gallery-placeholder .gp-icon{font-size:28px;}
+.gallery-placeholder .gp-text{font-size:11px;color:var(--muted);line-height:1.4;}
+.gallery-upload-note{margin-top:12px;font-size:12.5px;color:var(--muted);background:#f4fefe;border:1px dashed var(--indigo-light);border-radius:6px;padding:10px 14px;line-height:1.6;}
+.gallery-upload-note code{background:var(--indigo-light);color:var(--indigo-dark);padding:1px 5px;border-radius:3px;font-size:12px;}
+/* Project card */
+.project-card{border-left:3px solid var(--indigo);padding:18px 20px;background:#f4fefe;border-radius:0 6px 6px 0;margin-bottom:20px;}
+.project-card h4{font-size:15.5px;font-weight:600;color:var(--text);margin-bottom:6px;}
+.project-meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:12px;}
+.project-meta .badge{background:var(--indigo);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px;}
+.project-synopsis{font-size:14px;color:var(--muted);line-height:1.7;}
+/* Publications */
+.pub-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.filter-btn{background:none;border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:13px;cursor:pointer;color:var(--muted);transition:all .15s;font-family:inherit;}
+.filter-btn.active{background:var(--indigo);border-color:var(--indigo);color:#fff;}
+.filter-btn:hover:not(.active){border-color:var(--indigo);color:var(--indigo);}
+.pub-group{margin-bottom:36px;}
+.pub-group-title{font-size:14.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:14px;padding-bottom:6px;border-bottom:1px dashed var(--border);}
+.pub-list{list-style:none;}
+.pub-item{display:flex;gap:14px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid #f0f0f0;}
+.pub-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.pub-num{font-size:13px;color:var(--muted);font-weight:500;min-width:24px;margin-top:1px;flex-shrink:0;}
+.pub-body{flex:1;}
+.pub-authors{font-size:13.5px;color:var(--muted);line-height:1.6;}
+.pub-authors strong{color:var(--text);font-weight:600;}
+.pub-title{font-size:14.5px;color:var(--indigo);text-decoration:none;font-weight:500;display:block;margin:3px 0;line-height:1.5;}
+.pub-title:hover{text-decoration:underline;}
+.pub-title.no-link{color:var(--text);cursor:default;text-decoration:none;}
+.pub-venue{font-size:13px;color:var(--muted);font-style:italic;}
+.pub-venue .vn{font-weight:500;color:var(--text);}
+.pub-links{margin-top:5px;display:flex;flex-wrap:wrap;gap:6px;}
+.pub-link{font-size:11.5px;font-weight:600;color:var(--indigo);text-decoration:none;border:1px solid var(--indigo);border-radius:3px;padding:1px 7px;transition:all .12s;}
+.pub-link:hover{background:var(--indigo);color:#fff;}
+.pb{font-size:11px;font-weight:700;padding:1px 7px;border-radius:3px;}
+.pb.q1{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;}
+.pb.q2{background:#fff8e1;color:#e65100;border:1px solid #ffe082;}
+.pb.if{background:var(--indigo-light);color:var(--indigo-dark);border:1px solid #a8d5d6;}
+/* Publication thumbnail */
+.pub-thumb{width:72px;height:90px;flex-shrink:0;border-radius:5px;overflow:hidden;border:1px solid var(--border);background:var(--indigo-light);display:flex;align-items:center;justify-content:center;align-self:flex-start;}
+.pub-thumb img{width:100%;height:100%;object-fit:cover;}
+.pub-thumb-ph{font-size:11px;font-weight:600;color:var(--indigo-dark);text-align:center;padding:4px;line-height:1.3;}
+/* Service image */
+.service-list li{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;font-size:14px;color:var(--muted);}
+.svc-thumb{width:46px;height:46px;flex-shrink:0;border-radius:5px;overflow:hidden;border:1px solid var(--border);background:var(--indigo-light);display:flex;align-items:center;justify-content:center;}
+.svc-thumb img{width:100%;height:100%;object-fit:contain;padding:3px;}
+.svc-thumb-ph{font-size:9px;font-weight:700;color:var(--indigo);text-align:center;line-height:1.2;padding:4px;}
+.svc-text{flex:1;padding-top:2px;}
+/* Awards */
+.award-list{list-style:none;}
+.award-item{display:flex;gap:16px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid #f0f0f0;}
+.award-item:last-child{border-bottom:none;}
+.award-year{font-size:13px;font-weight:600;color:var(--indigo);min-width:56px;flex-shrink:0;padding-top:2px;}
+.award-body h4{font-size:15px;font-weight:600;}
+.award-body p{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.5;}
+.award-link{font-size:12px;color:var(--indigo);text-decoration:none;}
+.award-link:hover{text-decoration:underline;}
+/* Teaching */
+.teaching-placeholder{padding:28px 24px;border:2px dashed var(--border);border-radius:8px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7;}
+.teaching-placeholder strong{display:block;font-size:16px;color:var(--text);margin-bottom:8px;}
+/* Services */
+.service-group{margin-bottom:28px;}
+.service-group h4{font-size:14.5px;font-weight:600;margin-bottom:10px;color:var(--text);}
+.service-list{list-style:none;}
+.service-list li strong{color:var(--text);}
+.service-list li .svc-check{color:var(--indigo);font-weight:700;font-size:12px;flex-shrink:0;margin-top:4px;}
+/* Hobbies */
+.hobby-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:8px;}
+.hobby-card{background:#f4fefe;border:1px solid var(--indigo-light);border-top:3px solid var(--indigo);border-radius:8px;padding:20px 14px;text-align:center;transition:transform .18s,box-shadow .18s;}
+.hobby-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(13,115,119,.13);}
+.hobby-icon{font-size:34px;margin-bottom:10px;}
+.hobby-name{font-size:14px;font-weight:700;color:var(--indigo-dark);margin-bottom:5px;}
+.hobby-desc{font-size:12.5px;color:var(--muted);line-height:1.5;}
+/* CV section */
+.cv-block{background:#f4fefe;border:1px solid var(--indigo-light);border-radius:10px;padding:32px 28px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+.cv-icon{font-size:52px;flex-shrink:0;}
+.cv-info h3{font-size:17px;font-weight:600;color:var(--text);margin-bottom:6px;}
+.cv-info p{font-size:13.5px;color:var(--muted);margin-bottom:16px;line-height:1.6;}
+.cv-btn{display:inline-flex;align-items:center;gap:8px;background:var(--indigo);color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:10px 22px;border-radius:6px;transition:background .15s;}
+.cv-btn:hover{background:var(--indigo-dark);}
+/* News */
+.news-list{list-style:none;}
+.news-item{display:flex;gap:16px;margin-bottom:14px;font-size:14px;}
+.news-date{font-size:12px;font-weight:600;color:var(--indigo);min-width:76px;white-space:nowrap;padding-top:2px;}
+.news-text{color:var(--text);line-height:1.6;}
+.news-text a{color:var(--indigo);text-decoration:none;}
+.news-text a:hover{text-decoration:underline;}
+h3.sub{font-size:17px;font-weight:600;color:var(--text);margin:28px 0 14px;}
+/* Lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center;}
+.lightbox.active{display:flex;}
+.lightbox img{max-width:90vw;max-height:88vh;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.5);}
+.lightbox-close{position:absolute;top:16px;right:20px;color:#fff;font-size:28px;cursor:pointer;background:none;border:none;line-height:1;}
+@media(max-width:620px){.profile{flex-direction:column;align-items:center;text-align:center;}.contact-links{justify-content:center;}.nav-name{display:none;}.pub-item{flex-direction:column;gap:4px;}.pub-num{min-width:auto;}.cv-block{flex-direction:column;text-align:center;}.cv-icon{font-size:40px;}}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-inner">
+  <span class="nav-name">Kazi Md Tanvir Anzum</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#awards">Honors &amp; Awards</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#projects">Projects</a>
+    <a href="#services">Services</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#cv">CV</a>
+    <a href="#news">News</a>
+  </div>
+</div>
+</nav>
+
+<main>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="profile">
+  <!-- PHOTO: Replace the src below with your actual photo URL or file path.
+       Example: src="photo.jpg" if you upload a photo named photo.jpg to your repo root.
+       The placeholder shows your initials until a photo is added. -->
+  <div class="profile-photo" id="profilePhotoWrap">
+    <!-- <img src="photo.jpg" alt="Kazi Md Tanvir Anzum"> -->
+    <span id="profileInitials">KA</span>
+  </div>
+  <div class="profile-info">
+    <h1>Kazi Md Tanvir Anzum</h1>
+    <div class="title">Assistant Professor, Department of Industrial Engineering and Management<br>Khulna University of Engineering &amp; Technology (KUET), Bangladesh</div>
+    <div class="contact-links">
+      <a href="mailto:tanvir@iem.kuet.ac.bd">✉ Email</a>
+      <a href="https://scholar.google.com/citations?user=L2Dav4IAAAAJ&hl=en" target="_blank">📚 Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Kazi-Md-Tanvir-Anzum" target="_blank">🔬 ResearchGate</a>
+      <a href="https://www.linkedin.com/in/kazimdtanviranzum/" target="_blank">💼 LinkedIn</a>
+      <a href="https://orcid.org/0009-0009-7422-350X" target="_blank">🆔 ORCID</a>
+      <a href="https://www.kuet.ac.bd/iem/tanvir" target="_blank">🌐 Website</a>
+    </div>
+  </div>
+</div>
+
+<div class="bio">
+  <p>I am an <strong>Assistant Professor</strong> in the Department of <strong>Industrial Engineering and Management</strong> at Khulna University of Engineering &amp; Technology (KUET), Bangladesh, where I joined on 4 October 2026. I completed my <strong>M.Sc. (by research)</strong> in Industrial Engineering and Management from KUET (CGPA: 3.92/4.00), with a thesis on multi-objective outpatient appointment scheduling. I also hold a <strong>B.Sc.</strong> in Industrial and Production Engineering from KUET, graduating <strong>1st among 60 students</strong> (CGPA: 3.88/4.00) and receiving the University Gold Medal.</p>
+  <p>My research sits at the intersection of <strong>operations research</strong>, <strong>machine learning</strong>, and <strong>systems optimization</strong>. I develop frameworks combining <strong>stochastic programming</strong>, <strong>distributionally robust optimization</strong>, <strong>reinforcement learning</strong>, and <strong>conformal prediction</strong> for problems in <strong>healthcare operations</strong>, <strong>supply chain resilience</strong>, <strong>logistics &amp; transportation</strong>, and <strong>critical infrastructure</strong>. I have published in leading Q1 journals including <em>Scientific Reports</em>, <em>Advanced Intelligent Systems</em>, <em>Cleaner Engineering and Technology</em>, and <em>Global Journal of Flexible Systems Management</em>.</p>
+</div>
+
+<h3 class="sub">Education</h3>
+<div class="edu-list">
+  <div class="edu-item">
+    <div class="edu-icon">🎓</div>
+    <div class="edu-info">
+      <h4>Master of Science (by research) in Industrial Engineering and Management</h4>
+      <div class="inst">Khulna University of Engineering &amp; Technology (KUET), Bangladesh</div>
+      <div class="year">July 2023 – February 2026</div>
+      <div class="cgpa">CGPA: 3.92 / 4.00</div>
+      <div class="year" style="margin-top:4px;"><em>Thesis:</em> An Optimization Framework for Multi-Objective Outpatient Appointment Scheduling with Walk-ins and No-shows</div>
+    </div>
+  </div>
+  <div class="edu-item">
+    <div class="edu-icon">🎓</div>
+    <div class="edu-info">
+      <h4>Bachelor of Science in Industrial and Production Engineering</h4>
+      <div class="inst">Khulna University of Engineering &amp; Technology (KUET), Bangladesh</div>
+      <div class="year">November 2017 – February 2023</div>
+      <div class="cgpa">CGPA: 3.88 / 4.00 &nbsp;|&nbsp; 1<sup>st</sup> among 60 students</div>
+    </div>
+  </div>
+</div>
+
+<h3 class="sub">Research Interests</h3>
+<ul class="interests-list">
+  <li><strong>Methodologies:</strong> Optimization under uncertainty · Stochastic programming &amp; distributionally robust optimization · Large-scale computational optimization · Simulation optimization &amp; metamodeling · Machine learning · Reinforcement learning for sequential decision-making · Trustworthy &amp; explainable AI · Uncertainty quantification &amp; conformal prediction</li>
+  <li><strong>Applications:</strong> Logistics &amp; transportation systems · Supply chain resilience &amp; disruption management · Critical infrastructure resilience &amp; disaster response · Healthcare operations</li>
+</ul>
+
+<!-- PHOTO GALLERY -->
+<div class="photo-gallery">
+  <div class="photo-gallery-title">Gallery</div>
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- SLOT 1 — replace src with your image path, e.g. src="images/photo1.jpg" -->
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <div class="gallery-placeholder">
+        <div class="gp-icon">📷</div>
+        <div class="gp-text">Add photo 1<br><small>Replace placeholder</small></div>
+      </div>
+      <!-- <img src="images/photo1.jpg" alt="Photo 1"> -->
+    </div>
+    <!-- SLOT 2 -->
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <div class="gallery-placeholder">
+        <div class="gp-icon">📷</div>
+        <div class="gp-text">Add photo 2<br><small>Replace placeholder</small></div>
+      </div>
+      <!-- <img src="images/photo2.jpg" alt="Photo 2"> -->
+    </div>
+    <!-- SLOT 3 -->
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <div class="gallery-placeholder">
+        <div class="gp-icon">📷</div>
+        <div class="gp-text">Add photo 3<br><small>Replace placeholder</small></div>
+      </div>
+      <!-- <img src="images/photo3.jpg" alt="Photo 3"> -->
+    </div>
+    <!-- SLOT 4 -->
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <div class="gallery-placeholder">
+        <div class="gp-icon">📷</div>
+        <div class="gp-text">Add photo 4<br><small>Replace placeholder</small></div>
+      </div>
+      <!-- <img src="images/photo4.jpg" alt="Photo 4"> -->
+    </div>
+    <!-- SLOT 5 -->
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <div class="gallery-placeholder">
+        <div class="gp-icon">📷</div>
+        <div class="gp-text">Add photo 5<br><small>Replace placeholder</small></div>
+      </div>
+      <!-- <img src="images/photo5.jpg" alt="Photo 5"> -->
+    </div>
+    <!-- SLOT 6 -->
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <div class="gallery-placeholder">
+        <div class="gp-icon">📷</div>
+        <div class="gp-text">Add photo 6<br><small>Replace placeholder</small></div>
+      </div>
+      <!-- <img src="images/photo6.jpg" alt="Photo 6"> -->
+    </div>
+  </div>
+  <div class="gallery-upload-note">
+    <strong>How to add your photos:</strong> Create a folder named <code>images/</code> in your GitHub repo root. Upload your photos there (e.g. <code>photo1.jpg</code>). Then in <code>index.html</code>, uncomment the <code>&lt;img&gt;</code> tags inside each gallery slot and remove the placeholder <code>&lt;div&gt;</code>. For the profile photo, uncomment the <code>&lt;img&gt;</code> tag inside <code>.profile-photo</code> and set <code>src="images/profile.jpg"</code>.
+  </div>
+</div>
+
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+<h2 class="section-title">Research</h2>
+
+<!-- GRAPHICAL ABSTRACT -->
+<div style="margin-bottom:32px;">
+<div class="pub-group-title" style="margin-bottom:16px;">Research Overview</div>
+<div style="background:#f4fefe;border:1px solid var(--indigo-light);border-radius:10px;padding:28px 24px;">
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;font-family:Inter,sans-serif;">
+  <rect width="800" height="340" fill="#f4fefe" rx="10"/>
+  <ellipse cx="400" cy="170" rx="72" ry="52" fill="#0d7377"/>
+  <text x="400" y="163" text-anchor="middle" font-size="12" font-weight="700" fill="white">Research</text>
+  <text x="400" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="white">Focus</text>
+  <rect x="18" y="20" width="155" height="42" rx="8" fill="#085e62"/>
+  <text x="95" y="38" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Optimization Under</text>
+  <text x="95" y="53" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Uncertainty</text>
+  <line x1="173" y1="41" x2="328" y2="145" stroke="#0d7377" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <rect x="18" y="82" width="155" height="42" rx="8" fill="#085e62"/>
+  <text x="95" y="100" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Stochastic &amp; DRO</text>
+  <text x="95" y="115" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Programming</text>
+  <line x1="173" y1="103" x2="328" y2="158" stroke="#0d7377" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <rect x="18" y="144" width="155" height="42" rx="8" fill="#085e62"/>
+  <text x="95" y="162" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Simulation</text>
+  <text x="95" y="177" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Optimization</text>
+  <line x1="173" y1="165" x2="328" y2="170" stroke="#0d7377" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <rect x="18" y="206" width="155" height="42" rx="8" fill="#085e62"/>
+  <text x="95" y="224" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Machine Learning &amp;</text>
+  <text x="95" y="239" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Reinforcement Learning</text>
+  <line x1="173" y1="227" x2="328" y2="183" stroke="#0d7377" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <rect x="18" y="268" width="155" height="42" rx="8" fill="#085e62"/>
+  <text x="95" y="286" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Explainable AI &amp;</text>
+  <text x="95" y="301" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Conformal Prediction</text>
+  <line x1="173" y1="289" x2="328" y2="196" stroke="#0d7377" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <rect x="627" y="20" width="155" height="42" rx="8" fill="#1a237e"/>
+  <text x="705" y="38" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Healthcare</text>
+  <text x="705" y="53" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Operations</text>
+  <line x1="627" y1="41" x2="472" y2="145" stroke="#1a237e" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <rect x="627" y="82" width="155" height="42" rx="8" fill="#1a237e"/>
+  <text x="705" y="100" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Supply Chain</text>
+  <text x="705" y="115" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Resilience</text>
+  <line x1="627" y1="103" x2="472" y2="158" stroke="#1a237e" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <rect x="627" y="144" width="155" height="42" rx="8" fill="#1a237e"/>
+  <text x="705" y="162" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Logistics &amp;</text>
+  <text x="705" y="177" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Transportation</text>
+  <line x1="627" y1="165" x2="472" y2="170" stroke="#1a237e" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <rect x="627" y="206" width="155" height="42" rx="8" fill="#1a237e"/>
+  <text x="705" y="224" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Critical Infrastructure</text>
+  <text x="705" y="239" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Resilience</text>
+  <line x1="627" y1="227" x2="472" y2="183" stroke="#1a237e" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <rect x="627" y="268" width="155" height="42" rx="8" fill="#1a237e"/>
+  <text x="705" y="286" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">Smart Manufacturing</text>
+  <text x="705" y="301" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">&amp; Digital Twins</text>
+  <line x1="627" y1="289" x2="472" y2="196" stroke="#1a237e" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <rect x="235" y="308" width="14" height="14" rx="3" fill="#085e62"/>
+  <text x="254" y="320" font-size="11" fill="#555">Methodologies</text>
+  <rect x="365" y="308" width="14" height="14" rx="3" fill="#1a237e"/>
+  <text x="384" y="320" font-size="11" fill="#555">Application Domains</text>
+</svg>
+<p style="text-align:center;font-size:12px;color:var(--muted);margin-top:10px;font-style:italic;">Research overview: methodologies (left) applied to domain problems (right)</p>
+</div>
+</div>
+
+<!-- RESEARCH INTERESTS -->
+<div class="pub-group-title" style="margin-bottom:14px;">Research Interests</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px;">
+  <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px 18px;">
+    <div style="font-size:13px;font-weight:700;color:var(--indigo-dark);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">Methodologies</div>
+    <ul class="interests-list" style="margin-top:0;">
+      <li>Optimization under uncertainty</li>
+      <li>Stochastic programming &amp; distributionally robust optimization</li>
+      <li>Large-scale computational optimization</li>
+      <li>Simulation optimization &amp; metamodeling</li>
+      <li>Machine learning &amp; reinforcement learning</li>
+      <li>Trustworthy &amp; explainable AI (XAI)</li>
+      <li>Uncertainty quantification &amp; conformal prediction</li>
+    </ul>
+  </div>
+  <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px 18px;">
+    <div style="font-size:13px;font-weight:700;color:var(--indigo-dark);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">Application Domains</div>
+    <ul class="interests-list" style="margin-top:0;">
+      <li>Healthcare operations &amp; scheduling</li>
+      <li>Supply chain resilience &amp; disruption management</li>
+      <li>Logistics &amp; transportation systems</li>
+      <li>Critical infrastructure resilience</li>
+      <li>Disaster response operations</li>
+      <li>Smart manufacturing &amp; digital twins</li>
+    </ul>
+  </div>
+</div>
+
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+<h2 class="section-title">Publications</h2>
+<p style="font-size:14.5px;color:var(--muted);margin-bottom:6px;line-height:1.7;">
+  Publications by categories in reversed chronological order.<br>
+  An up-to-date list is available on <a href="https://scholar.google.com/citations?user=L2Dav4IAAAAJ&hl=en" target="_blank" style="color:var(--indigo);font-weight:500;">Google Scholar</a>.
+</p>
+<p style="font-size:13px;color:var(--muted);margin-bottom:20px;">* Corresponding Author &nbsp;|&nbsp; <strong>Bold</strong> = Self-author</p>
+
+<div class="pub-filter">
+  <button class="filter-btn active" onclick="filterPubs('all',this)">All</button>
+  <button class="filter-btn" onclick="filterPubs('journal',this)">Journal Papers</button>
+  <button class="filter-btn" onclick="filterPubs('review',this)">Under Review</button>
+  <button class="filter-btn" onclick="filterPubs('conference',this)">Conference</button>
+</div>
+
+<!-- JOURNAL -->
+<div class="pub-group" data-type="journal">
+<div class="pub-group-title">Peer-Reviewed Journal Papers</div>
+<ol class="pub-list">
+
+<li class="pub-item"><span class="pub-num">1.</span>
+<!-- pub-thumb: replace src with images/pub1.jpg to show your paper's graphical abstract -->
+<div class="pub-thumb"><div class="pub-thumb-ph">Array<br>2026</div><!-- <img src="images/pub1.jpg" alt="Array 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong> (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1016/j.array.2026.101290" target="_blank">Group-Conditional Conformal Early Termination for Mixed-Integer Programming Solvers with Per-Stratum Quality Contracts and Live Deployment</a>
+<div class="pub-venue"><span class="vn">Array</span>, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 4.5</span><a class="pub-link" href="https://doi.org/10.1016/j.array.2026.101290" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">2.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">Sci. Reports<br>2026</div><!-- <img src="images/pub2.jpg" alt="Scientific Reports 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong> and A. Shahriar (2026)</div>
+<a class="pub-title" href="https://links.springernature.com/f/a/5Enn5K6oP-Lu8NaUeP8VoQ~~/AABE5hA~/abm3ak3SeNkLx8jD4aTT6I5CVpMud5KE62im0iRiuofzjVqs6x--b7mx_Sd0Rj7TfrcTTCE4AxTEiLLZqWQ9TrikSdCwNlc3palB-kKFoPNFpUgW3X8Zp0b_DKWF7B9g1JavPWFZ7F5QMtqathtgVQ~~" target="_blank">A robust Bayesian and game-theoretic framework for certifying AI-enabled safety-critical systems under structural misspecification</a>
+<div class="pub-venue"><span class="vn">Scientific Reports</span>, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 4.9</span><a class="pub-link" href="https://links.springernature.com/f/a/5Enn5K6oP-Lu8NaUeP8VoQ~~/AABE5hA~/abm3ak3SeNkLx8jD4aTT6I5CVpMud5KE62im0iRiuofzjVqs6x--b7mx_Sd0Rj7TfrcTTCE4AxTEiLLZqWQ9TrikSdCwNlc3palB-kKFoPNFpUgW3X8Zp0b_DKWF7B9g1JavPWFZ7F5QMtqathtgVQ~~" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">3.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">Sci. Reports<br>2026</div><!-- <img src="images/pub3.jpg" alt="Scientific Reports 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors">Shabin, Rimti and <strong>K. M. T. Anzum*</strong> (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1038/s41598-026-68123-3" target="_blank">Robust dynamic pricing for bike sharing systems under willingness to pay uncertainty</a>
+<div class="pub-venue"><span class="vn">Scientific Reports</span>, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 4.9</span><a class="pub-link" href="https://doi.org/10.1038/s41598-026-68123-3" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">4.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">IET ITS<br>2026</div><!-- <img src="images/pub4.jpg" alt="IET ITS 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong> and M. F. Z. Dehan (2026)</div>
+<span class="pub-title no-link">Simulation-Based Optimization of AGV Assignment and Routing in E-Commerce Warehouses</span>
+<div class="pub-venue"><span class="vn">IET Intelligent Transport Systems</span>, 2026. <em>(Accepted – In Production)</em></div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 2.7</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">5.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">Sci. Reports<br>2026</div><!-- <img src="images/pub5.jpg" alt="Scientific Reports 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong>, M. A. Tuhin, M. R. Haque, and M. Amanullah (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1038/s41598-026-65137-9" target="_blank">An Integrated K-Means, Reinforcement Learning, and Genetic Algorithm Framework for Supply Chain Optimization Under Demand Uncertainty</a>
+<div class="pub-venue"><span class="vn">Scientific Reports</span>, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 4.9</span><a class="pub-link" href="https://doi.org/10.1038/s41598-026-65137-9" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">6.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">Sci. Reports<br>2026</div><!-- <img src="images/pub6.jpg" alt="Scientific Reports 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong> and Mahfuz (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1038/s41598-026-69106-0" target="_blank">Explainable Reinforcement Learning for Smart Production Scheduling in Automotive</a>
+<div class="pub-venue"><span class="vn">Scientific Reports</span>, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 4.9</span><a class="pub-link" href="https://doi.org/10.1038/s41598-026-69106-0" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">7.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">Adv. Intell. Syst.<br>2026</div><!-- <img src="images/pub7.jpg" alt="Advanced Intelligent Systems 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors">J. F. Disha, M. F. Z. Dehan and <strong>K. M. T. Anzum*</strong> (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1002/aisy.70487" target="_blank">Integrating Reinforcement Learning with Explainable Artificial Intelligence (XAI) for Real-Time Clinical Decision Support in Dynamic Healthcare Environments</a>
+<div class="pub-venue"><span class="vn">Advanced Intelligent Systems</span>, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 6.7</span><a class="pub-link" href="https://doi.org/10.1002/aisy.70487" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">8.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">J. Engineering<br>2026</div><!-- <img src="images/pub8.jpg" alt="Journal of Engineering 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong>, M. S. Islam (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1155/je/8845121" target="_blank">An Optimization Framework for Multi-Objective Outpatient Appointment Scheduling with Walk-ins and No-shows</a>
+<div class="pub-venue"><span class="vn">Journal of Engineering</span>, 2026.</div>
+<div class="pub-links"><span class="pb q2">Q2</span><span class="pb if">IF: 2.7</span><a class="pub-link" href="https://doi.org/10.1155/je/8845121" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">9.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">Cleaner Eng.<br>2026</div><!-- <img src="images/pub9.jpg" alt="Cleaner Engineering and Technology 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors">P. Mostafiz, D. Debnath, <strong>K. M. T. Anzum*</strong> (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1016/j.clet.2026.101310" target="_blank">A stochastic dual-channel clearance strategy for food waste prevention in perishable FMCG supply chains</a>
+<div class="pub-venue"><span class="vn">Cleaner Engineering and Technology</span>, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 7.3</span><a class="pub-link" href="https://doi.org/10.1016/j.clet.2026.101310" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">10.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">Disc. Sustain.<br>2026</div><!-- <img src="images/pub10.jpg" alt="Discover Sustainability 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum</strong> (2026)</div>
+<span class="pub-title no-link">Reinforcement learning for adaptive supplier sustainability scoring and sourcing share adjustment in ready made garment supply chains</span>
+<div class="pub-venue"><span class="vn">Discover Sustainability</span>, 2026. <em>(Accepted – In Production)</em></div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 5.2</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">11.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">Intell. Syst. App.<br>2026</div><!-- <img src="images/pub11.jpg" alt="Intelligent Systems with Applications 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong>, Jarin Tasnim Mumu, Ismail Hossain (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1016/j.iswa.2026.200718" target="_blank">Explainable Machine Learning Framework for Predicting Cold-Chain Failure Risk in Vaccine Supply Chains</a>
+<div class="pub-venue"><span class="vn">Intelligent Systems with Applications</span>, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 5.5</span><a class="pub-link" href="https://doi.org/10.1016/j.iswa.2026.200718" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">12.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">Disc. AI<br>2026</div><!-- <img src="images/pub12.jpg" alt="Discover Artificial Intelligence 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors">Ismail, <strong>K. M. T. Anzum*</strong> and Jarin Tasnim Mumu (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1007/s44163-026-02061-x" target="_blank">Hybrid explainable machine learning for population level cardiovascular disease risk prediction using satellite environmental data</a>
+<div class="pub-venue"><span class="vn">Discover Artificial Intelligence</span>, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 6.1</span><a class="pub-link" href="https://doi.org/10.1007/s44163-026-02061-x" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">13.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">Heliyon<br>2024</div><!-- <img src="images/pub13.jpg" alt="Heliyon 2024"> --></div>
+<div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong> and M. G. Kibria (2024)</div>
+<a class="pub-title" href="https://doi.org/10.1016/j.heliyon.2024.e36356" target="_blank">A Conceptual Model for Evaluating Readiness for Lean Practices Using a Fuzzy Logic Approach: A Case Study in Bangladeshi Healthcare Institutes</a>
+<div class="pub-venue"><span class="vn">Heliyon</span>, 2024.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 3.6</span><a class="pub-link" href="https://doi.org/10.1016/j.heliyon.2024.e36356" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">14.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">GJFSM<br>2026</div><!-- <img src="images/pub14.jpg" alt="Global Journal of Flexible Systems Management 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors">T. M. Chowdhury and <strong>K. M. T. Anzum*</strong> (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1007/s40171-025-00478-4" target="_blank">From Resilience to Flexibility: A Hybrid SEM-ANN Model of AI-Enabled Adaptive Supply Chains</a>
+<div class="pub-venue"><span class="vn">Global Journal of Flexible Systems Management</span>, 2026, 1–31.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 6.1</span><a class="pub-link" href="https://doi.org/10.1007/s40171-025-00478-4" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">15.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">GJFSM<br>2026</div><!-- <img src="images/pub15.jpg" alt="Global Journal of Flexible Systems Management 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors">M. S. H. Shopno, <strong>K. M. T. Anzum*</strong> (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1007/s40171-026-00507-w" target="_blank">Flexible Systems for Healthcare Sustainability: Digital Technologies, Human Resource Management and Organizational Ambidexterity</a>
+<div class="pub-venue"><span class="vn">Global Journal of Flexible Systems Management</span>, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 6.1</span><a class="pub-link" href="https://doi.org/10.1007/s40171-026-00507-w" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">16.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">JOI Tech.<br>2026</div><!-- <img src="images/pub16.jpg" alt="Journal of Open Innovation 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors">T. A. Diraz, M. Mollah and <strong>K. M. T. Anzum*</strong> (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1016/j.joitmc.2026.100728" target="_blank">Decision Support Framework for Assessing Smart Supply Chain Barriers in the Context of I4.0: Implications for Sustainability</a>
+<div class="pub-venue"><span class="vn">Journal of Open Innovation: Technology, Market, and Complexity</span>, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 6.5</span><a class="pub-link" href="https://doi.org/10.1016/j.joitmc.2026.100728" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">17.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">Circ. Econ.<br>2026</div><!-- <img src="images/pub17.jpg" alt="Circular Economy and Sustainability 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors">S. Sardar, P. Das Antor, <strong>K. M. T. Anzum*</strong> (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1007/s43615-026-00874-7" target="_blank">Role of Blockchain Capabilities on Sustainable Performance: The Mediating Role of Circular Economy Practices and Green Innovation</a>
+<div class="pub-venue"><span class="vn">Circular Economy and Sustainability</span>, 2026, <strong>6</strong>, 158.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><a class="pub-link" href="https://doi.org/10.1007/s43615-026-00874-7" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">18.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">IJLSS<br>2026</div><!-- <img src="images/pub18.jpg" alt="Int. J. Lean Six Sigma 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors">M. F. Z. Dehan, J. F. Disha, <strong>K. M. T. Anzum*</strong> (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1108/IJLSS-09-2025-0251" target="_blank">Unraveling role of artificial intelligence capability through digital twin practices, lean six sigma and total quality management for smart manufacturing performance</a>
+<div class="pub-venue"><span class="vn">International Journal of Lean Six Sigma</span>, ahead of print, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 4.0</span><a class="pub-link" href="https://doi.org/10.1108/IJLSS-09-2025-0251" target="_blank">Journal</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">19.</span>
+<div class="pub-thumb"><div class="pub-thumb-ph">PLOS ONE<br>2026</div><!-- <img src="images/pub19.jpg" alt="PLOS ONE 2026"> --></div>
+<div class="pub-body">
+<div class="pub-authors">N. Morshed, M. Rahman, R. S. Labib, <strong>K. M. T. Anzum*</strong> (2026)</div>
+<a class="pub-title" href="https://doi.org/10.1371/journal.pone.0348578" target="_blank">Strategic Prioritization of Blockchain Diffusion Factors by an Integrated Fuzzy Delphi-Dombi LMAW Model: A Case Study in Bangladesh Healthcare Sectors</a>
+<div class="pub-venue"><span class="vn">PLOS ONE</span>, 2026.</div>
+<div class="pub-links"><span class="pb q1">Q1</span><span class="pb if">IF: 2.6</span><a class="pub-link" href="https://doi.org/10.1371/journal.pone.0348578" target="_blank">Journal</a></div>
+</div></li>
+
+</ol>
+</div>
+
+<!-- UNDER REVIEW -->
+<div class="pub-group" data-type="review">
+<div class="pub-group-title">Papers Under Review / In Revision</div>
+<ol class="pub-list">
+
+<li class="pub-item"><span class="pub-num">1.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong>, N. Morshed, and M. S. I. Seam</div>
+<span class="pub-title no-link">Tariff-Aware Logistics Network Reconfiguration Using Text-Informed Wasserstein Distributionally Robust Optimization</span>
+<div class="pub-venue">Under Review, <span class="vn">Journal of Advanced Transportation</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">2.</span><div class="pub-body">
+<div class="pub-authors">M. Ahsan, <strong>K. M. T. Anzum*</strong></div>
+<span class="pub-title no-link">A Two-Echelon Truck–Drone Optimization Model for Emergency Blood Delivery in Post-Disaster Conditions: A Column-Generation-Based Approach</span>
+<div class="pub-venue">Under Review</div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">3.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong></div>
+<span class="pub-title no-link">Data-Driven Delivery Quotation in Sustainable Supply Chains: The Fulfillment Rebound and Boundary-Consistent Policy Design</span>
+<div class="pub-venue">Under Review, <span class="vn">Annals of Operations Research</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">4.</span><div class="pub-body">
+<div class="pub-authors">A. Uddin, S. K. Argha, and <strong>K. M. T. Anzum*</strong></div>
+<span class="pub-title no-link">An Intelligent Model Predictive Control System Using Convolutional Neural Networks for Supply Chain Inventory Management</span>
+<div class="pub-venue">Under Review, <span class="vn">Array</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">5.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong> and S. S. Ahamed</div>
+<span class="pub-title no-link">UPMT-InvNet: Joint Demand Forecasting and Inventory Control with Probabilistic Deep Learning</span>
+<div class="pub-venue">Under Review, <span class="vn">Scientific Reports</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">6.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong> and A. S. Nury</div>
+<span class="pub-title no-link">Data-Driven Stochastic Planning for Sustainable and Resilient Measles–Rubella Vaccine Supply Chains: A Bangladesh-Calibrated Study</span>
+<div class="pub-venue">Under Review, <span class="vn">Computers &amp; Industrial Engineering</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">7.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong></div>
+<span class="pub-title no-link">Pricing Supply Chain Resilience in Embodied Carbon: A Two-Level Optimization Framework for Sustainable Computing Systems</span>
+<div class="pub-venue">Under Review, <span class="vn">Engineering</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">8.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong></div>
+<span class="pub-title no-link">Conformally Calibrated Graph Metamodeling of Hospital Digital Twins for Real-Time Multiobjective Disruption Recovery</span>
+<div class="pub-venue">Under Review, <span class="vn">Computers &amp; Industrial Engineering</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">9.</span><div class="pub-body">
+<div class="pub-authors">P. Sarkar, S. Mukherjee and <strong>K. M. T. Anzum*</strong></div>
+<span class="pub-title no-link">A Digital Twin Framework for Real-Time Decision Making of Emergency Healthcare Operations in Resource-Constrained Settings</span>
+<div class="pub-venue">Under Review, <span class="vn">Information Processing &amp; Management</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">10.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong>, M. S. I. Seam, and N. Morshed</div>
+<span class="pub-title no-link">Adaptive Conformal Bayesian Uncertainty Quantification for Reliable High-Dimensional Intelligent Systems</span>
+<div class="pub-venue">Under Review, <span class="vn">Intelligent Systems with Applications</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">11.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong> and P. Sarkar</div>
+<span class="pub-title no-link">Interpretable and Transferable Large Language Model Heuristics for Multi-Machine Flow-Shop and Job-Shop Scheduling</span>
+<div class="pub-venue">Under Review, <span class="vn">Knowledge-Based Systems</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">12.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong></div>
+<span class="pub-title no-link">Trustworthy Artificial Intelligence for Digital Operations: Auditing Automated Order Routing and Digital Twin Capacity Decisions in Fulfillment Networks</span>
+<div class="pub-venue">Under Review, <span class="vn">Omega</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">13.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong> and M. M. Rahman</div>
+<span class="pub-title no-link">Explanation Overhead Ratio Measures Energy, Carbon, and Water Costs of Explainable Artificial Intelligence</span>
+<div class="pub-venue">Under Review, <span class="vn">Journal of Cleaner Production</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">14.</span><div class="pub-body">
+<div class="pub-authors">S. Shuvro; <strong>K. M. T. Anzum*</strong></div>
+<span class="pub-title no-link">Explainable Machine and Deep Learning Approaches for Adolescent Social Media Disorder Prediction</span>
+<div class="pub-venue">Minor Revision, <span class="vn">Discover Artificial Intelligence</span></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">15.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong>, S. Shuvro, M. Dutta</div>
+<span class="pub-title no-link">Digital Twin Metamodeling for Outpatient Appointment Scheduling in Healthcare Systems: A Machine Learning Approach</span>
+<div class="pub-venue">Under Review, <span class="vn">Applied Computational Intelligence and Soft Computing</span></div>
+</div></li>
+
+</ol>
+</div>
+
+<!-- CONFERENCE -->
+<div class="pub-group" data-type="conference">
+<div class="pub-group-title">Peer-Reviewed Conference Proceedings</div>
+<ol class="pub-list">
+
+<li class="pub-item"><span class="pub-num">1.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong>, M. G. Kibria, N. Morshed, M. Rahman (2024)</div>
+<a class="pub-title" href="https://doi.org/10.46254/BA07.20240264" target="_blank">Readiness Level Assessment for Blockchain Practices in the Healthcare Sector Using Fuzzy Logic Approach: A Case Study in Bangladesh</a>
+<div class="pub-venue"><span class="vn">7th Annual Bangladeshi IEOM Conference</span>, 2024.</div>
+<div class="pub-links"><a class="pub-link" href="https://doi.org/10.46254/BA07.20240264" target="_blank">Paper</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">2.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong>, M. S. Islam and J. H. Ashik (2024)</div>
+<a class="pub-title" href="https://doi.org/10.46254/BA07.20240266" target="_blank">Identification and Prioritization of Risk factors in Healthcare Supply Chain Using an Integrated Fuzzy-Delphi and Fuzzy-TOPSIS Method</a>
+<div class="pub-venue"><span class="vn">7th Annual Bangladeshi IEOM Conference</span>, 2024.</div>
+<div class="pub-links"><a class="pub-link" href="https://doi.org/10.46254/BA07.20240266" target="_blank">Paper</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">3.</span><div class="pub-body">
+<div class="pub-authors">N. J. Nabila and <strong>K. M. T. Anzum*</strong> (2024)</div>
+<a class="pub-title" href="https://doi.org/10.46254/BA07.20240231" target="_blank">The Impact of Blockchain Enabled Dynamic Alignment and Integration to Enhance Organizational Resilience: The Mediating Role of Green Innovation</a>
+<div class="pub-venue"><span class="vn">7th Annual Bangladeshi IEOM Conference</span>, 2024.</div>
+<div class="pub-links"><a class="pub-link" href="https://doi.org/10.46254/BA07.20240231" target="_blank">Paper</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">4.</span><div class="pub-body">
+<div class="pub-authors">N. Morshed, M. Rahman and <strong>K. M. T. Anzum*</strong> (2024)</div>
+<a class="pub-title" href="https://doi.org/10.46254/BA07.20240219" target="_blank">Navigating AI Adoption: The Role of Organizational Culture under Disruption Severity</a>
+<div class="pub-venue"><span class="vn">7th Annual Bangladeshi IEOM Conference</span>, 2024.</div>
+<div class="pub-links"><a class="pub-link" href="https://doi.org/10.46254/BA07.20240219" target="_blank">Paper</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">5.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong> and M. S. Islam (2025)</div>
+<a class="pub-title" href="https://doi.org/10.46254/BA08.20250310" target="_blank">Optimizing Outpatient Appointment Schedules with Particle Swarm Optimization: A Deterministic Modeling Approach</a>
+<div class="pub-venue"><span class="vn">8th Bangladesh IEOM Conference</span>, Dhaka, December 2025.</div>
+<div class="pub-links"><a class="pub-link" href="https://doi.org/10.46254/BA08.20250310" target="_blank">Paper</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">6.</span><div class="pub-body">
+<div class="pub-authors">I. Mahmud, <strong>K. M. T. Anzum*</strong>, J. F. Disha, M. F. Z. Dehan and M. M. R. Masum (2025)</div>
+<a class="pub-title" href="https://doi.org/10.1109/ICTP68765.2025.1141494" target="_blank">Digital Twin Technology for Real-Time Monitoring and Optimization of 5G Networks</a>
+<div class="pub-venue"><span class="vn">2025 IEEE International Conference on Telecommunications and Photonics (ICTP)</span>, Dhaka, pp. 21–25.</div>
+<div class="pub-links"><a class="pub-link" href="https://doi.org/10.1109/ICTP68765.2025.1141494" target="_blank">Paper</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">7.</span><div class="pub-body">
+<div class="pub-authors">J. F. Disha, <strong>K. M. T. Anzum*</strong>, M. F. Z. Dehan, I. Mahmud, M. M. R. Masum (2025)</div>
+<a class="pub-title" href="https://doi.org/10.46254/AU04.20250069" target="_blank">Assessing Impact of Environmental Enablers in Digital Readiness for Industry 4.0 in Healthcare: Using a hybrid PLS-SEM and ISM Method</a>
+<div class="pub-venue"><span class="vn">4th Australian Conference on IEOM</span>, 2025.</div>
+<div class="pub-links"><a class="pub-link" href="https://doi.org/10.46254/AU04.20250069" target="_blank">Paper</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">8.</span><div class="pub-body">
+<div class="pub-authors">M. F. Z. Dehan, <strong>K. M. T. Anzum*</strong>, J. F. Disha, M. M. R. Masum, I. Mahmud (2025)</div>
+<a class="pub-title" href="https://doi.org/10.46254/AU04.20250068" target="_blank">A Systematic Review on the Applications of Explainable Artificial Intelligence for Enhancing Transparency and Interpretability in Supply Chain Management</a>
+<div class="pub-venue"><span class="vn">4th Australian Conference on IEOM</span>, 2025.</div>
+<div class="pub-links"><a class="pub-link" href="https://doi.org/10.46254/AU04.20250068" target="_blank">Paper</a></div>
+</div></li>
+
+<li class="pub-item"><span class="pub-num">9.</span><div class="pub-body">
+<div class="pub-authors"><strong>K. M. T. Anzum*</strong> and J. F. Disha (2025)</div>
+<a class="pub-title" href="https://doi.org/10.46254/BA08.20250281" target="_blank">A Comprehensive Review on Advance in Deep Reinforcement Learning for Health Care Optimization</a>
+<div class="pub-venue"><span class="vn">8th Bangladesh IEOM Conference</span>, Dhaka, December 2025.</div>
+<div class="pub-links"><a class="pub-link" href="https://doi.org/10.46254/BA08.20250281" target="_blank">Paper</a></div>
+</div></li>
+
+</ol>
+</div>
+</section>
+
+<!-- HONORS -->
+<section id="awards">
+<h2 class="section-title">Honors &amp; Awards</h2>
+<ul class="award-list">
+
+<li class="award-item">
+<div class="award-year">2025</div>
+<div class="award-body">
+<h4>Best Paper Award</h4>
+<p>4th Australian Conference on Industrial Engineering and Operations Management &nbsp;<a class="award-link" href="https://drive.google.com/file/d/1AXlyRGExZ0ccncWhKbnj10VwDYZKq1Uo/view?usp=sharing" target="_blank">[Certificate]</a></p>
+</div>
+</li>
+
+<li class="award-item">
+<div class="award-year">2024</div>
+<div class="award-body">
+<h4>Best Paper Award <span style="font-weight:400;color:var(--muted)">(×2)</span></h4>
+<p>7th Industrial Engineering and Operations Management Bangladesh Conference, Dhaka &nbsp;<a class="award-link" href="https://drive.google.com/file/d/1llpjrC2z3xHK2YLS5NUptO0Ru6ypeXX3/view?usp=sharing" target="_blank">[Certificate 1]</a> &nbsp;<a class="award-link" href="https://drive.google.com/file/d/1HrSipd1jTBGgCK008GwMsJ40eM155PL0/view?usp=sharing" target="_blank">[Certificate 2]</a></p>
+</div>
+</li>
+
+<li class="award-item">
+<div class="award-year">2023</div>
+<div class="award-body">
+<h4>University Gold Medal</h4>
+<p>Awarded to the undergraduate student securing <strong>first position</strong> in class with CGPA ≥ 3.75. Khulna University of Engineering &amp; Technology.</p>
+</div>
+</li>
+
+<li class="award-item">
+<div class="award-year">2023</div>
+<div class="award-body">
+<h4>Honors Award</h4>
+<p>For securing CGPA ≥ 3.75 on all eight consecutive semesters during B.Sc. Khulna University of Engineering &amp; Technology.</p>
+</div>
+</li>
+
+<li class="award-item">
+<div class="award-year">2018–2023</div>
+<div class="award-body">
+<h4>Dean's Award (4 Consecutive Years)</h4>
+<p>Listed on the Dean's List for GPA ≥ 3.75/4.00 on two consecutive semesters every year. Khulna University of Engineering &amp; Technology.</p>
+</div>
+</li>
+
+</ul>
+</section>
+
+<!-- TEACHING -->
+<section id="teaching">
+<h2 class="section-title">Teaching</h2>
+<div class="teaching-placeholder">
+<strong>Courses Coming Soon</strong>
+I am an Assistant Professor at the Department of Industrial Engineering and Management, KUET (October 2026 – present). Course details will be listed here shortly. Please check back soon.
+</div>
+<h3 class="sub" style="margin-top:28px;">Labs Conducted</h3>
+<ul class="service-list">
+<li>Operations Research Sessional</li>
+<li>Tool Engineering Sessional</li>
+<li>Computer Aided Design (CAD) Sessional – II</li>
+<li>Business Communication Seminar</li>
+</ul>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2 class="section-title">Projects</h2>
+<div class="project-card">
+  <h4>A Framework for Probabilistic Demand and Lead Time Forecasting in Multi-Echelon Supply Chains Using Time Series Foundation Models</h4>
+  <div class="project-meta">
+    <span class="badge">Funded</span>
+    <span>Funder: University Grants Commission (UGC) of Bangladesh</span>
+    <span>Duration: 2026 – 2027</span>
+    <span>Role: Project Director</span>
+    <span>Amount: USD 1,200</span>
+  </div>
+  <p style="font-size:14px;line-height:1.75;color:#444;">
+    This project develops an end-to-end probabilistic forecasting framework for multi-echelon supply chains by leveraging pre-trained Time Series Foundation Models (TSFMs) such as <em>Chronos</em>, <em>Moirai</em>, and related architectures. The framework employs zero-shot inference and parameter-efficient fine-tuning via LoRA to forecast both demand and lead times across supply chain tiers without requiring large domain-specific training datasets. Outputs are probabilistic distributions (quantiles, intervals) rather than point estimates, enabling stochastic inventory optimization aligned with distributionally robust decision-making. The project is contextualized for supply chain operations in Bangladesh, addressing data-scarce, volatile demand environments common in developing-economy logistics.
+  </p>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<h2 class="section-title">Services</h2>
+
+<div class="service-group">
+<h4>Reviewer — Journals</h4>
+<ul class="service-list">
+<!-- Each li: svc-thumb (replace with journal logo image), svc-check, svc-text -->
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">RiE</div><!-- <img src="images/journal_rie.png" alt="Results in Engineering"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text">Results in Engineering</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">IPM</div><!-- <img src="images/journal_ipm.png" alt="Information Processing and Management"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text">Information Processing and Management</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">SciRep</div><!-- <img src="images/journal_scirep.png" alt="Scientific Reports"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text">Scientific Reports</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">GJFSM</div><!-- <img src="images/journal_gjfsm.png" alt="Global Journal of Flexible Systems Management"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text">Global Journal of Flexible Systems Management</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">CIE</div><!-- <img src="images/journal_cie.png" alt="Computers and Industrial Engineering"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text">Computers &amp; Industrial Engineering</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">CLSC</div><!-- <img src="images/journal_clsc.png" alt="Cleaner Logistics and Supply Chain"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text">Cleaner Logistics and Supply Chain</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">IJLSS</div><!-- <img src="images/journal_ijlss.png" alt="International Journal of Lean Six Sigma"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text">International Journal of Lean Six Sigma</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">DAJ</div><!-- <img src="images/journal_daj.png" alt="Decision Analytics Journal"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text">Decision Analytics Journal</span>
+</li>
+</ul>
+</div>
+
+<div class="service-group">
+<h4>Reviewer — Conferences</h4>
+<ul class="service-list">
+<li>International Conference on Industrial Engineering and Operations Management (IEOM)</li>
+<li>International Conference on Core Engineering &amp; Technology</li>
+</ul>
+</div>
+
+<div class="service-group">
+<h4>Editorial &amp; Committee Service — KUET</h4>
+<ul class="service-list">
+<li>BAETE Accreditation Committee, Department of IEM (2024)</li>
+<li>Publication Sub-Committee, International Conference on Mechanical Industrial &amp; Energy Engineering (2024)</li>
+</ul>
+</div>
+
+<div class="service-group">
+<h4>Leadership &amp; Extra-curricular Activities</h4>
+<ul class="service-list">
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">ICRC</div><!-- <img src="images/logo_icrc.png" alt="ICRC Logo"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text"><strong>Moderator</strong>, IEM Communications and Research Club (ICRC) — October 2025–present</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">KPS</div><!-- <img src="images/logo_kps.png" alt="KUET Photographic Society"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text"><strong>Moderator</strong>, KUET Photographic Society — August 2025–present</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">NAK</div><!-- <img src="images/logo_nak.png" alt="Natore Association of KUET"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text"><strong>Moderator</strong>, Natore Association of KUET — March 2024–present</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">IEB</div><!-- <img src="images/logo_ieb.png" alt="Institution of Engineers Bangladesh"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text"><strong>Member</strong>, The Institution of Engineers, Bangladesh — March 2023–present</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">KUET</div><!-- <img src="images/logo_kuet.png" alt="KUET"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text"><strong>Member</strong>, Academic Committee for Undergraduate Studies, Dept. of IEM, KUET — March 2023–present</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">KUET</div><!-- <img src="images/logo_kuet.png" alt="KUET"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text"><strong>Member</strong>, Academic Committee for Postgraduate Studies, Dept. of IEM, KUET — March 2023–present</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">NAK</div><!-- <img src="images/logo_nak.png" alt="Natore Association of KUET"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text"><strong>Vice President</strong>, Natore Association of KUET (2022)</span>
+</li>
+<li>
+  <div class="svc-thumb"><div class="svc-thumb-ph">PUSAN</div><!-- <img src="images/logo_pusan.png" alt="PUSAN"> --></div>
+  <span class="svc-check">✔</span><span class="svc-text"><strong>Representative of KUET</strong>, Public University Students Association of Natore (PUSAN) (2022)</span>
+</li>
+</ul>
+</div>
+
+</section>
+
+<!-- HOBBIES -->
+<section id="hobbies">
+<h2 class="section-title">Hobbies</h2>
+<div class="hobby-grid">
+  <div class="hobby-card">
+    <div class="hobby-icon">♟️</div>
+    <div class="hobby-name">Chess</div>
+    <div class="hobby-desc">Strategic thinking on the board — enjoys both classical games and online blitz.</div>
+  </div>
+  <div class="hobby-card">
+    <div class="hobby-icon">🧩</div>
+    <div class="hobby-name">Problem Solving</div>
+    <div class="hobby-desc">Tackling algorithmic and mathematical puzzles; participates in online coding challenges.</div>
+  </div>
+  <div class="hobby-card">
+    <div class="hobby-icon">📚</div>
+    <div class="hobby-name">Reading</div>
+    <div class="hobby-desc">Exploring books on science, philosophy, and the history of mathematics and engineering.</div>
+  </div>
+  <div class="hobby-card">
+    <div class="hobby-icon">📸</div>
+    <div class="hobby-name">Photography</div>
+    <div class="hobby-desc">Capturing moments, landscapes, and the everyday beauty of Bangladesh through the lens.</div>
+  </div>
+  <div class="hobby-card">
+    <div class="hobby-icon">✈️</div>
+    <div class="hobby-name">Travelling</div>
+    <div class="hobby-desc">Discovering new places, cultures, and perspectives — within Bangladesh and beyond.</div>
+  </div>
+  <div class="hobby-card">
+    <div class="hobby-icon">⚽</div>
+    <div class="hobby-name">Sports</div>
+    <div class="hobby-desc">Playing and following football. Enjoys badminton and outdoor activities with colleagues.</div>
+  </div>
+  <div class="hobby-card">
+    <div class="hobby-icon">💻</div>
+    <div class="hobby-name">Coding</div>
+    <div class="hobby-desc">Building optimization solvers, simulation tools, and data pipelines for research projects.</div>
+  </div>
+  <div class="hobby-card">
+    <div class="hobby-icon">🎬</div>
+    <div class="hobby-name">Cinema</div>
+    <div class="hobby-desc">Appreciates world cinema, science documentaries, and tech-related films and series.</div>
+  </div>
+</div>
+</section>
+
+<!-- CV -->
+<section id="cv">
+<h2 class="section-title">CV</h2>
+<div class="cv-block">
+  <div class="cv-icon">📄</div>
+  <div class="cv-info">
+    <h3>Curriculum Vitae</h3>
+    <p>Download my full CV for a comprehensive overview of my education, research, publications, awards, and professional activities. Last updated: October 2026.</p>
+    <!-- Replace the href below with the actual path to your CV file.
+         Example: href="cv/Kazi_Md_Tanvir_Anzum_CV.pdf"
+         Upload your CV PDF to a folder named "cv/" in your GitHub repo. -->
+    <a class="cv-btn" href="cv/Kazi_Md_Tanvir_Anzum_CV.pdf" target="_blank" download>
+      ⬇ Download CV (PDF)
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+<h2 class="section-title">News</h2>
+<ul class="news-list">
+<li class="news-item"><span class="news-date">Oct 2026</span><span class="news-text">Academic portfolio website launched.</span></li>
+<li class="news-item"><span class="news-date">2026</span><span class="news-text">UGC-funded project commenced: <em>Probabilistic Demand and Lead Time Forecasting in Multi-Echelon Supply Chains Using Time Series Foundation Models</em> (Project Director, USD 1,200).</span></li>
+<li class="news-item"><span class="news-date">2025</span><span class="news-text">Received <strong>Best Paper Award</strong> at the 4th Australian Conference on Industrial Engineering and Operations Management.</span></li>
+<li class="news-item"><span class="news-date">2025</span><span class="news-text">Paper published at <strong>IEEE ICTP 2025</strong>: <em>Digital Twin Technology for Real-Time Monitoring and Optimization of 5G Networks</em>, Dhaka.</span></li>
+<li class="news-item"><span class="news-date">2024</span><span class="news-text">Received <strong>Best Paper Award (×2)</strong> at the 7th IEOM Bangladesh Conference, Dhaka.</span></li>
+<li class="news-item"><span class="news-date">2024</span><span class="news-text">Paper published in <em>Heliyon</em> (Q1, IF 3.6): <a href="https://doi.org/10.1016/j.heliyon.2024.e36356" target="_blank">Fuzzy Logic Approach for Lean Readiness in Bangladeshi Healthcare</a>.</span></li>
+<li class="news-item"><span class="news-date">Oct 2026</span><span class="news-text">Promoted to <strong>Assistant Professor</strong>, Department of Industrial Engineering and Management, KUET (joined 4 October 2026).</span></li>
+<li class="news-item"><span class="news-date">Feb 2023</span><span class="news-text">Graduated B.Sc., <strong>ranked 1st</strong> among 60 students (CGPA 3.88/4.00) — received University Gold Medal and Honors Award.</span></li>
+</ul>
+</section>
+
+</main>
+
+<footer style="background:#f5f5f5;border-top:1px solid var(--border);padding:20px 24px;text-align:center;font-size:12.5px;color:var(--muted);">
+  © 2026 Kazi Md Tanvir Anzum &nbsp;|&nbsp; Department of IEM, KUET, Bangladesh &nbsp;|&nbsp;
+  <a href="mailto:tanvir@iem.kuet.ac.bd" style="color:var(--indigo);text-decoration:none;">tanvir@iem.kuet.ac.bd</a>
+  &nbsp;|&nbsp;
+  <a href="https://scholar.google.com/citations?user=L2Dav4IAAAAJ&hl=en" target="_blank" style="color:var(--indigo);text-decoration:none;">Google Scholar</a>
+  &nbsp;|&nbsp;
+  <a href="https://orcid.org/0009-0009-7422-350X" target="_blank" style="color:var(--indigo);text-decoration:none;">ORCID</a>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+function filterPubs(type,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pub-group').forEach(g=>{
+    g.style.display=(type==='all'||g.dataset.type===type)?'':'none';
+  });
+}
+function openLightbox(el){
+  var img=el.querySelector('img');
+  if(!img)return;
+  document.getElementById('lightboxImg').src=img.src;
+  document.getElementById('lightbox').classList.add('active');
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('active');
+  document.getElementById('lightboxImg').src='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox();});
+</script>
+
+</body>
+</html>
