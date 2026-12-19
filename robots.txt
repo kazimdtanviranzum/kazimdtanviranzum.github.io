@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kazimdtanviranzum.github.io/sitemap.xml
