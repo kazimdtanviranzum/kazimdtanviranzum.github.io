@@ -34,13 +34,13 @@ img{max-width:100%}
 .top nav a[aria-current=page]{color:var(--active)}
 .menu{display:none;margin-left:auto;order:2;background:none;border:1px solid #555;color:#fff;font:15px "Lato",sans-serif;padding:8px 14px;border-radius:4px;min-height:44px;cursor:pointer}
 /* theme toggle */
-.theme{background:none;border:1px solid #555;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;flex:none;margin-left:6px;order:3}
-.theme svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
-.theme .moon{fill:#fff;stroke:none}
-.theme .sun circle{fill:#fff}
-.theme .sun{display:none}
-:root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:block}:root:not([data-theme=light]) .theme .moon{display:none}}
+.themebtn{background:none;border:1px solid #555;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;flex:none;margin-left:6px;order:3}
+.themebtn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.themebtn .moon{fill:#fff;stroke:none}
+.themebtn .sun circle{fill:#fff}
+.themebtn .sun{display:none}
+:root[data-theme=dark] .themebtn .sun{display:block}:root[data-theme=dark] .themebtn .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .themebtn .sun{display:block}:root:not([data-theme=light]) .themebtn .moon{display:none}}
 :root[data-theme=dark] .card .im > img{background:#fff;border-radius:8px;padding:6px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card .im > img{background:#fff;border-radius:8px;padding:6px}}
 @media(max-width:1060px){
@@ -49,7 +49,7 @@ img{max-width:100%}
   .top.open nav{display:flex}
   .top nav a{padding:12px 8px;font-size:17px}
 }
-@media(max-width:480px){.top .bar{gap:8px;padding:0 12px}.top .site{font-size:17.5px}.menu{padding:8px 10px}.theme{width:38px;height:38px;margin-left:2px}}
+@media(max-width:480px){.top .bar{gap:8px;padding:0 12px}.top .site{font-size:17.5px}.menu{padding:8px 10px}.themebtn{width:38px;height:38px;margin-left:2px}}
 
 /* page banner (inner pages) */
 .banner{position:relative;color:#fff;text-align:center;padding:62px 20px 66px;overflow:hidden;
