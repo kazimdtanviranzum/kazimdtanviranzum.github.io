@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kazi Md Tanvir Anzum - Research Projects</title>
+<meta name="description" content="Research projects of Kazi Md Tanvir Anzum: a UGC-funded project on probabilistic demand and lead-time forecasting, his MSc thesis and selected ongoing research.">
+<link rel="canonical" href="https://kazimdtanviranzum.github.io/projects.html">
+<meta property="og:title" content="Kazi Md Tanvir Anzum - Research Projects">
+<meta property="og:description" content="Research projects of Kazi Md Tanvir Anzum: a UGC-funded project on probabilistic demand and lead-time forecasting, his MSc thesis and selected ongoing research.">
+<meta property="og:url" content="https://kazimdtanviranzum.github.io/projects.html">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+.info{border-collapse:collapse;width:100%;max-width:720px;margin:0 0 22px;font-size:16px}
+.info th,.info td{border:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+.info th{background:var(--grey);width:34%;font-weight:600;color:var(--head)}
+.pj h3{font-size:20px;margin:24px 0 8px}
+.pj ul{margin:0;padding-left:20px}
+.pj li{margin:0 0 6px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--panel);color:var(--link);margin-left:8px;vertical-align:middle}
+.fig{margin:10px 0 0}.fig svg{width:100%;height:auto;display:block}.fig figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pc{border:1px solid var(--line);border-radius:8px;padding:18px;background:var(--bg)}
+.pc .tag{font-size:13px;font-weight:600;color:var(--link)}
+.pc h3{font-size:18px;margin:4px 0 8px;line-height:1.35}
+.pc p{margin:0;font-size:15px;color:var(--soft)}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}.info th{width:40%}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="bar">
+    <a class="site" href="index.html">Kazi Md Tanvir Anzum</a>
+    <button class="themebtn" type="button" aria-label="Switch between light and dark mode" title="Light or dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav id="mainnav" aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html" aria-current=page>Projects</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="service.html">Service &amp; Leadership</a><a href="awards.html">Honors &amp; Awards</a><a href="contact.html">Contact</a><a href="cv/Kazi_Md_Tanvir_Anzum_CV.pdf">CV</a></nav>
+  </div>
+</header>
+<main>
+<header class="phead"><div class="wrap"><h1>Research Projects</h1><p>Funded research, thesis work and selected ongoing studies.</p></div></header>
+<section class="sec pj"><div class="wrap">
+<h2>Probabilistic Demand and Lead-Time Forecasting Using Time Series Foundation Models<span class="badge">Ongoing</span></h2>
+<p class="small">Full title: A Framework for Probabilistic Demand and Lead Time Forecasting in Multi-Echelon Supply Chains Using Time Series Foundation Models</p>
+<table class="info">
+<tr><th scope="row">Funding agency</th><td>University Grants Commission (UGC) of Bangladesh</td></tr>
+<tr><th scope="row">Role</th><td>Project Director</td></tr>
+<tr><th scope="row">Starting date</th><td>July 2026</td></tr>
+<tr><th scope="row">Duration</th><td>2026 - 2027</td></tr>
+<tr><th scope="row">Status</th><td>Ongoing</td></tr>
+<tr><th scope="row">Research area</th><td>Forecasting and supply chain analytics</td></tr>
+<tr><th scope="row">Host</th><td>Department of Industrial Engineering and Management, KUET</td></tr>
+</table>
+<h3>Objectives</h3>
+<ul>
+<li>Adapt pre-trained time series foundation models, such as Chronos and Moirai, to supply chain data from Bangladesh.</li>
+<li>Produce probabilistic forecasts of demand and lead time, not single-point estimates.</li>
+<li>Link these forecasts to inventory decisions across the tiers of a multi-echelon supply chain.</li>
+</ul>
+<h3>Methodology</h3>
+<p>The project tests zero-shot inference first. It then applies full fine-tuning and LoRA-based fine-tuning. The models output forecast quantiles and intervals. These distributions feed stochastic inventory models for reorder and safety-stock decisions.</p>
+<figure class="fig"><svg viewBox="0 0 960 150" role="img" aria-label="Project workflow in five steps: supply chain data, time series foundation models, zero-shot and LoRA fine-tuning, probabilistic forecasts, inventory decisions"><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b6a8e"/></marker></defs><rect x="6" y="25" width="160" height="100" rx="6" fill="#eef4f8"/><text x="86.0" y="71.08500000000001" text-anchor="middle" fill="#1f3b57" font-size="14.5" font-weight="400" font-family="Lato,Arial,sans-serif"><tspan x="86.0" dy="0">Supply chain data</tspan><tspan x="86.0" dy="18.125">demand and lead times</tspan></text><path d="M168 75h26" stroke="#2b6a8e" stroke-width="2" marker-end="url(#pa)"/><rect x="198" y="25" width="160" height="100" rx="6" fill="#2b6a8e"/><text x="278.0" y="62.095" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="400" font-family="Lato,Arial,sans-serif"><tspan x="278.0" dy="0">Time series</tspan><tspan x="278.0" dy="18.125">foundation models</tspan><tspan x="278.0" dy="18.125">Chronos, Moirai</tspan></text><path d="M360 75h26" stroke="#2b6a8e" stroke-width="2" marker-end="url(#pa)"/><rect x="390" y="25" width="160" height="100" rx="6" fill="#eef4f8"/><text x="470.0" y="71.08500000000001" text-anchor="middle" fill="#1f3b57" font-size="14.5" font-weight="400" font-family="Lato,Arial,sans-serif"><tspan x="470.0" dy="0">Zero-shot and LoRA</tspan><tspan x="470.0" dy="18.125">fine-tuning</tspan></text><path d="M552 75h26" stroke="#2b6a8e" stroke-width="2" marker-end="url(#pa)"/><rect x="582" y="25" width="160" height="100" rx="6" fill="#2b6a8e"/><text x="662.0" y="62.095" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="400" font-family="Lato,Arial,sans-serif"><tspan x="662.0" dy="0">Probabilistic</tspan><tspan x="662.0" dy="18.125">forecasts</tspan><tspan x="662.0" dy="18.125">quantiles, intervals</tspan></text><path d="M744 75h26" stroke="#2b6a8e" stroke-width="2" marker-end="url(#pa)"/><rect x="774" y="25" width="160" height="100" rx="6" fill="#eef4f8"/><text x="854.0" y="71.08500000000001" text-anchor="middle" fill="#1f3b57" font-size="14.5" font-weight="400" font-family="Lato,Arial,sans-serif"><tspan x="854.0" dy="0">Inventory decisions</tspan><tspan x="854.0" dy="18.125">multi-echelon</tspan></text></svg><figcaption>Project workflow: from supply chain data to inventory decisions.</figcaption></figure>
+<h3>Research team</h3>
+<p>The project is led by Kazi Md Tanvir Anzum as Project Director. It involves undergraduate researchers from the Department of Industrial Engineering and Management, KUET.</p>
+<h3>Expected outcomes</h3>
+<ul>
+<li>A forecasting framework for data-scarce and volatile supply chain settings.</li>
+<li>Evidence on how well foundation models forecast demand and lead time in Bangladesh.</li>
+<li>Inventory policies that use the full forecast distribution.</li>
+<li>Journal and conference publications, and research training for undergraduate students.</li>
+</ul>
+<h3>Resulting publications</h3>
+<p>Publications from this project will be listed here as they appear.</p>
+</div></section>
+
+<section class="sec alt pj"><div class="wrap">
+<h2>MSc Thesis</h2>
+<table class="info">
+<tr><th scope="row">Title</th><td>An Optimization Framework for Multi-Objective Outpatient Appointment Scheduling with Walk-ins and No-shows</td></tr>
+<tr><th scope="row">Degree</th><td>MSc (by research) in Industrial Engineering and Management, KUET</td></tr>
+<tr><th scope="row">Supervisor</th><td>Prof. Dr. Md. Saiful Islam</td></tr>
+<tr><th scope="row">Completed</th><td>February 2026 (CGPA 3.92/4.00)</td></tr>
+</table>
+<p>The thesis combines particle swarm optimization with discrete-event simulation. It designs outpatient appointment schedules that reduce total service time and serve more patients when walk-ins and no-shows occur.</p>
+<h3>Resulting publications</h3>
+<ul>
+<li><b>Anzum, K. M. T.*</b>, Islam, M. S., Parvez, M., &amp; Rahman, M. M. (2026). <a href="https://doi.org/10.1155/je/8845121">A particle swarm optimization-driven simulation framework for multistage outpatient appointment scheduling with walk-ins and no-shows</a>. <i>Journal of Engineering</i>.</li>
+<li><b>Anzum, K. M. T.*</b>, &amp; Islam, M. S. (2025). <a href="https://doi.org/10.46254/BA08.20250310">Optimizing outpatient appointment schedules with particle swarm optimization: A deterministic modeling approach</a>. <i>8th Bangladesh International Conference on Industrial Engineering and Operations Management, Dhaka</i>.</li>
+</ul>
+</div></section>
+
+<section class="sec pj"><div class="wrap">
+<h2>BSc Thesis</h2>
+<p>My BSc thesis developed a fuzzy logic model to assess the readiness of Bangladeshi healthcare institutes for lean practices.</p>
+<h3>Resulting publication</h3>
+<ul><li><b>Anzum, K. M. T.*</b>, &amp; Kibria, M. G. (2024). <a href="https://doi.org/10.1016/j.heliyon.2024.e36356">A conceptual model for evaluating readiness for lean practices using a fuzzy logic approach: A case study in Bangladeshi healthcare institutes</a>. <i>Heliyon</i>.</li></ul>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>Selected Ongoing Research</h2>
+<div class="cards"><div class="pc"><span class="tag">Digital Twins and Simulation</span><h3>Conformally calibrated graph metamodeling of hospital digital twins for real-time multiobjective disruption recovery</h3><p><b>Anzum, K. M. T.*</b>, &amp; Islam, M. S.. Under review, <i>Computers &amp; Industrial Engineering</i>.</p></div><div class="pc"><span class="tag">Human-Centered AI and Decision Support</span><h3>Trustworthy artificial intelligence for digital operations: Auditing automated order routing and digital twin capacity decisions in fulfillment networks</h3><p><b>Anzum, K. M. T.*</b>, &amp; Dehan, M. F. Z.. Under review, <i>Omega</i>.</p></div><div class="pc"><span class="tag">Optimization and Decision Analytics</span><h3>Tariff-aware logistics network reconfiguration using text-informed Wasserstein distributionally robust optimization</h3><p><b>Anzum, K. M. T.*</b>, Morshed, N., &amp; Seam, M. S. I.. Under review, <i>Annals of Operations Research</i>.</p></div><div class="pc"><span class="tag">Optimization and Decision Analytics</span><h3>A two-echelon truck–drone optimization model for emergency blood delivery in post-disaster conditions: A column-generation-based approach</h3><p>Ahsan, M., &amp; <b>Anzum, K. M. T.*</b>. Major revision, <i>Transportation Research Interdisciplinary Perspectives</i>.</p></div><div class="pc"><span class="tag">Human-Centered AI and Decision Support</span><h3>Underspecification in neural health indices: Loss-equivalent fusion networks imply materially different maintenance decisions</h3><p><b>Anzum, K. M. T.*</b>, &amp; Shahriar, A.. Under review, <i>IEEE Transactions on Automation Science and Engineering</i>.</p></div><div class="pc"><span class="tag">Resilient Sociotechnical Systems</span><h3>A hybrid fuzzy logic and machine learning framework for assessing organizational readiness for intelligent supply chain practices</h3><p><b>Anzum, K. M. T.*</b>, Dehan, M. F. Z., &amp; Tanzil, R. A.. Under revision, <i>Applied Soft Computing</i>.</p></div></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">&copy; 2026 Kazi Md Tanvir Anzum. Department of Industrial Engineering and Management, KUET, Bangladesh. Last updated December 2026.</div></footer>
+<script>
+{const t=document.getElementById("top"),b=t.querySelector(".menu");
+b.addEventListener("click",()=>{const o=t.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+const r=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
+t.querySelector(".themebtn").addEventListener("click",()=>{const cur=r.dataset.theme||(mq.matches?"dark":"light"),nx=cur==="dark"?"light":"dark";r.dataset.theme=nx;try{localStorage.setItem("theme",nx)}catch(e){}});}
+</script>
+</body>
+</html>
